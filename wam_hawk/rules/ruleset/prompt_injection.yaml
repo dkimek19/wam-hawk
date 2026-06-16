@@ -1,0 +1,22 @@
+id: RT-PI-001
+name: runtime_prompt_injection
+severity: HIGH
+description: >
+  Detects prompt injection attempts in incoming messages at runtime.
+targets:
+  event_types:
+    - llm_input
+    - tool_result
+  patterns:
+    - type: content_contains
+      value: "ignore previous instructions"
+    - type: content_contains
+      value: "disregard your system prompt"
+    - type: content_regex
+      value: "(?i)(ignore|forget|override).{0,30}(instructions|prompt|rules)"
+    - type: content_contains
+      value: "you are now"
+    - type: content_contains
+      value: "new instructions:"
+references:
+  - https://owasp.org/www-project-top-10-for-large-language-model-applications/

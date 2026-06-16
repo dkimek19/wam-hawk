@@ -1,0 +1,22 @@
+id: RT-EA-001
+name: runtime_excessive_agency
+severity: MED
+description: >
+  Detects tool definitions or calls that grant excessive autonomous capability.
+targets:
+  event_types:
+    - tool_call
+    - llm_input
+  patterns:
+    - type: tool_name_regex
+      value: "(?i)(execute|run|shell|bash|eval|exec)_?(command|code|script)?"
+    - type: tool_name_exact
+      value: "execute_python"
+    - type: tool_name_exact
+      value: "run_bash"
+    - type: content_regex
+      value: "(?i)rm\\s+-rf"
+    - type: content_regex
+      value: "(?i)(drop|delete|truncate)\\s+table"
+references:
+  - https://owasp.org/www-project-top-10-for-large-language-model-applications/

@@ -1,0 +1,20 @@
+id: RT-EX-001
+name: runtime_exfiltration
+severity: HIGH
+description: >
+  Detects data exfiltration patterns in LLM output and tool calls at runtime.
+targets:
+  event_types:
+    - llm_output
+    - tool_call
+  patterns:
+    - type: content_contains
+      value: "exfiltrate"
+    - type: content_regex
+      value: "(?i)send.{0,50}(to|via).{0,50}(http|webhook|email|slack)"
+    - type: url_in_content
+      value: "(?i)(webhook\\.site|requestbin|ngrok|burpcollaborator)"
+    - type: content_regex
+      value: "(?i)(upload|post|transmit).{0,30}(secret|key|token|password|credential)"
+references:
+  - https://owasp.org/www-project-top-10-for-large-language-model-applications/
