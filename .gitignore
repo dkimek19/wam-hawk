@@ -7,6 +7,4 @@ dist/
 build/
 .env
 hawk.log
-.vscode/
-opencode_task.md
 .venv/
