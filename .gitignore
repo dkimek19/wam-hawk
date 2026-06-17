@@ -9,3 +9,4 @@ build/
 hawk.log
 .vscode/
 opencode_task.md
+.venv/
