@@ -4,7 +4,7 @@
 
 wam-hawk wraps any OpenAI-compatible client and inspects every request and response in real time — detecting prompt injection, data exfiltration, system prompt overrides, and excessive tool use before they cause damage.
 
-> Companion to [whack-a-mole](https://github.com/your-org/whack-a-mole): whack-a-mole scans code before deployment (static), wam-hawk watches live traffic during execution (dynamic).
+> Companion to [whack-a-mole](https://github.com/dkimek19/whack-a-mole): whack-a-mole scans code before deployment (static), wam-hawk watches live traffic during execution (dynamic).
 
 ---
 
@@ -28,7 +28,7 @@ wam-hawk intercepts every `chat.completions.create` call, runs the messages and 
 ## Installation
 
 ```bash
-pip install wam-hawk
+pip install git+https://github.com/dkimek19/wam-hawk
 ```
 
 **Requirements:** Python 3.11+
