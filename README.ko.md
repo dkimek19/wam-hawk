@@ -4,7 +4,7 @@
 
 wam-hawk는 OpenAI 호환 클라이언트를 래핑하여 모든 요청과 응답을 실시간으로 검사합니다. 프롬프트 인젝션, 데이터 유출, 시스템 프롬프트 변조, 과도한 툴 사용을 피해가 발생하기 전에 탐지합니다.
 
-> [whack-a-mole](https://github.com/your-org/whack-a-mole)의 동반 도구: whack-a-mole은 배포 전 코드를 정적 분석하고, wam-hawk는 실행 중 라이브 트래픽을 동적으로 감시합니다.
+> [whack-a-mole](https://github.com/dkimek19/whack-a-mole)의 동반 도구: whack-a-mole은 배포 전 코드를 정적 분석하고, wam-hawk는 실행 중 라이브 트래픽을 동적으로 감시합니다.
 
 ---
 
@@ -28,7 +28,7 @@ wam-hawk는 모든 `chat.completions.create` 호출을 가로채 메시지와 �
 ## 설치
 
 ```bash
-pip install wam-hawk
+pip install git+https://github.com/dkimek19/wam-hawk
 ```
 
 **요구사항:** Python 3.11+
